@@ -1,0 +1,114 @@
+/* --------------------------
+   DESIGN FUTURISTA / PRO
+--------------------------- */
+
+/* Importa a fonte Quicksand do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+/* Variáveis CSS (Cores e Estilos) */
+:root {
+    --primary: #4A90E2; /* Azul principal */
+    --primary-soft: rgba(74, 144, 226, 0.3); /* Azul suave (para fundos/sombras) */
+    --secondary: #E2E8F0; /* Cor de texto principal (quase branco) */
+    --tertiary: #94A3B8; /* Cinza suave (para textos secundários) */
+    --bg: #0F172A; /* Fundo principal (azul marinho escuro) */
+    --glass: rgba(255, 255, 255, 0.05); /* Efeito vidro (fundo) */
+    --glass-border: rgba(255, 255, 255, 0.1); /* Efeito vidro (borda) */
+}
+
+/* Estilo do corpo da página */
+body {
+    background: var(--bg);
+    color: var(--secondary);
+    font-family: "Quicksand", sans-serif;
+    overflow-x: hidden; /* Evita barra de rolagem horizontal */
+}
+
+/* --------------------------
+      HEADER MODERNO
+--------------------------- */
+
+header {
+    padding: 1.8rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky; /* Fixa o header no topo */
+    top: 0;
+    z-index: 20; /* Garante que fique acima de outros elementos */
+
+    /* Efeito de fundo semi-transparente e borrado (Glassmorphism) */
+    background: linear-gradient(to bottom, rgba(15,23,42,0.95), rgba(15,23,42,0.70));
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+
+    /* Animação de entrada do header */
+    animation: headerFade .6s ease forwards;
+}
+
+@keyframes headerFade {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilo do Título (Logo) */
+header h1.logo-link {
+    font-size: 1.7rem;
+    letter-spacing: .5px;
+    font-weight: 700;
+    /* Gradiente de texto: */
+    background: linear-gradient(to right, #4A90E2, #80C5FF);
+    -webkit-background-clip: text;
+    /* CORREÇÃO: Transparente para o gradiente aparecer */
+    color: transparent; 
+}
+
+/* --------------------------
+      NAVEGAÇÃO
+--------------------------- */
+
+nav ul {
+    list-style: none; /* Remove marcadores de lista */
+    display: flex;
+    gap: 2rem; /* Espaço entre os itens */
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efeito de Sublinhado Futurista (ao passar o mouse) */
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; /* Posição abaixo do texto */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+nav a:hover::after,
+nav a.active::after { /* Adiciona o sublinhado para o link ativo */
+    width: 100%;
+}

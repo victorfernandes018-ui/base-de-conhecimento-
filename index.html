@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seja um Dev — Base de Conhecimento</title>
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================
+       Estilo Premium (Dark + Glass + Anim)
+       ===================== */
+    :root{
+      --bg:#0F172A;
+      --card:#111827;
+      --muted:#94A3B8;
+      --text:#E2E8F0;
+      --primary:#4A90E2;
+      --accent:#38BDF8;
+      --glass:rgba(255,255,255,0.04);
+      --glass-border:rgba(255,255,255,0.06);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:linear-gradient(180deg,var(--bg),#071020);color:var(--text);font-family:'Quicksand',system-ui,Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{max-width:1100px;margin:36px auto;padding:20px}
+
+    /* Header */
+    header{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);backdrop-filter:blur(6px);border-radius:14px;border:1px solid var(--glass-border)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-weight:700;color:#021;box-shadow:0 6px 20px rgba(58,87,165,0.12)}
+    .brand h1{font-size:1.15rem;margin:0}
+    .brand p{margin:0;font-size:0.85rem;color:var(--muted)}
+
+    /* Search area */
+    .controls{display:flex;gap:12px;align-items:center}
+    .search{position:relative}
+    .search input{
+      width:420px;max-width:52vw;padding:12px 14px;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass);color:var(--text);font-size:1rem;transition:box-shadow .18s,transform .12s
+    }
+    .search input:focus{outline:none;box-shadow:0 6px 30px rgba(58,144,226,0.12);transform:translateY(-1px)}
+    .search .suggestions{position:absolute;left:0;right:0;top:calc(100% + 8px);background:linear-gradient(180deg,#071026,rgba(10,18,30,0.85));border:1px solid var(--glass-border);backdrop-filter:blur(8px);border-radius:10px;overflow:hidden;z-index:40;max-height:220px;display:none}
+    .search .suggestions.active{display:block}
+    .suggestions button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:none;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+    .suggestions button:hover{background:rgba(255,255,255,0.02)}
+
+    .filters{display:flex;gap:8px;align-items:center}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--glass-border);background:transparent;color:var(--muted);font-size:0.9rem;cursor:pointer}
+    .chip.active{background:linear-gradient(90deg,var(--primary),var(--accent));color:#012;box-shadow:0 8px 30px rgba(58,144,226,0.08)}
+
+    .btn-primary{padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--primary),var(--accent));border:none;color:#021;font-weight:700;cursor:pointer}
+
+    /* Main content */
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:20px}
+    .cards{display:grid;gap:14px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border-radius:12px;padding:18px;border:1px solid var(--glass-border);box-shadow:0 8px 30px rgba(2,6,23,0.6);transition:transform .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(2,6,23,0.7)}
+    .card .meta{display:flex;align-items:center;gap:12px}
+    .card .icon{width:42px;height:42px;border-radius:9px;background:var(--primary);display:grid;place-items:center;font-size:18px}
+    .card h3{margin:6px 0 4px 0}
+    .card p{margin:0;color:var(--muted);line-height:1.5}
+    .card .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+    .tag{font-size:0.8rem;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+    .card .link{display:inline-block;margin-top:12px;color:var(--primary);text-decoration:none;font-weight:600}
+
+    /* Sidebar */
+    .panel{position:sticky;top:28px;padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid var(--glass-border)}
+    .panel h4{margin:0 0 10px 0}
+    .stat{display:flex;align-items:center;justify-content:space-between;margin:8px 0;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01)}
+
+    /* pagination */
+    .pagination{display:flex;gap:8px;justify-content:center;margin-top:12px}
+    .page{padding:6px 10px;border-radius:8px;border:1px solid var(--glass-border);background:transparent;color:var(--muted);cursor:pointer}
+    .page.active{background:var(--primary);color:#021}
+
+    /* empty */
+    .empty{padding:36px;text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:900px){.grid{grid-template-columns:1fr}.search input{width:60vw}} 
+    @media (max-width:520px){.search input{width:72vw}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">DV</div>
+        <div>
+          <h1>Seja um Dev</h1>
+          <p>Base de conhecimento — aprenda, pratique, evolua</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <input id="searchInput" placeholder="Buscar por tecnologia, tag ou descrição..." autocomplete="off">
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+
+        <div class="filters" id="filters"></div>
+
+        <button id="clearBtn" class="chip">Limpar</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section>
+        <div id="cards" class="cards" aria-live="polite"></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+
+      <aside class="panel">
+        <h4>Visão rápida</h4>
+        <div class="stat"><span>Total</span><strong id="totalCount">0</strong></div>
+        <div class="stat"><span>Resultados</span><strong id="resultCount">0</strong></div>
+        <hr style="opacity:.06;margin:10px 0">
+        <h4>Filtros</h4>
+        <div id="categoryChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+        <hr style="opacity:.06;margin:10px 0">
+        <h4>Última busca</h4>
+        <div style="color:var(--muted);font-size:.95rem" id="lastSearch">—</div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- embedded data.json -> facilita deploy sem arquivos externos -->
+  <script id="data-json" type="application/json">
+  [
+  {"nome":"JavaScript","descricao":"A base do desenvolvimento moderno. Essencial para criar interfaces dinâmicas e dar vida ao front-end.","categoria":"Linguagem","nivel":"Iniciante","tags":["frontend","web","javascript"],"icone":"⚡","link":"https://youtu.be/1-w1RfGIov4?si=n-6gUIPxFsQlR6N0"},
+  {"nome":"Alura","descricao":"Plataforma completa para quem quer aprender do zero. Cursos organizados e trilhas.","categoria":"Plataforma","nivel":"Iniciante","tags":["aprendizado","cursos"],"icone":"🎓","link":"https://www.alura.com.br"},
+  {"nome":"Python","descricao":"Simples, poderosa e versátil. Ideal para IA, automação e web.","categoria":"Linguagem","nivel":"Iniciante","tags":["backend","ia","automação"],"icone":"🐍","link":"https://youtu.be/S9uPNppGsGo?si=o1VAMq5CrTjNmbIc"},
+  {"nome":"Java","descricao":"Robusta e madura. Muito usada em empresas grandes.","categoria":"Linguagem","nivel":"Intermediário","tags":["backend","corporativo"],"icone":"☕","link":"https://youtu.be/sTX0UEplF54?si=hFcs1bomDREHlOPk"},
+  {"nome":"React","descricao":"Biblioteca para interfaces modernas e reativas.","categoria":"Framework","nivel":"Intermediário","tags":["frontend","ui","componentes"],"icone":"⚛️","link":"https://www.youtube.com/watch?v=4UZrsTqkcW4"},
+  {"nome":"Node.js","descricao":"Backend com JavaScript. APIs e microserviços.","categoria":"Back-End","nivel":"Intermediário","tags":["backend","api"],"icone":"🟩","link":"https://www.youtube.com/watch?v=DiXbJL3iWVs"},
+  {"nome":"HTML & CSS","descricao":"A base da web. Estrutura e estilo.","categoria":"Fundamento","nivel":"Iniciante","tags":["frontend","design"],"icone":"🌐","link":"https://youtu.be/Ejkb_YpuHWs?si=9UUg30zGHmIQ9gEO"},
+  {"nome":"Git & GitHub","descricao":"Versionamento e colaboração. Portfólio no GitHub.","categoria":"Ferramenta","nivel":"Iniciante","tags":["git","versionamento"],"icone":"🐙","link":"https://www.youtube.com/watch?v=2alg7MQ6_sI"},
+  {"nome":"SQL","descricao":"Bancos de dados: queries e modelagem.","categoria":"Banco de Dados","nivel":"Intermediário","tags":["dados","queries"],"icone":"💾","link":"https://www.youtube.com/watch?v=Ofktsne-utM"},
+  {"nome":"Linux","descricao":"Sistema dominante em servidores. Essencial para DevOps.","categoria":"Sistema","nivel":"Avançado","tags":["infra","devops"],"icone":"🐧","link":"https://youtu.be/6nN2EglOqCM?si=vH1bXe1jDX3AJ5Tf"}
+  ]
+  </script>
+
+  <script>
+  // =========== Helpers & state ===========
+  const RAW = JSON.parse(document.getElementById('data-json').textContent);
+  let DATA = [...RAW];
+  let filtered = [...DATA];
+  const PAGE_SIZE = 6;
+  let currentPage = 1;
+
+  // DOM
+  const cardsEl = document.getElementById('cards');
+  const paginationEl = document.getElementById('pagination');
+  const totalCountEl = document.getElementById('totalCount');
+  const resultCountEl = document.getElementById('resultCount');
+  const lastSearchEl = document.getElementById('lastSearch');
+  const categoryChipsEl = document.getElementById('categoryChips');
+
+  const searchInput = document.getElementById('searchInput');
+  const suggestionsEl = document.getElementById('suggestions');
+  const filtersEl = document.getElementById('filters');
+  const clearBtn = document.getElementById('clearBtn');
+
+  // state filters
+  let activeCategory = null;
+
+  // init
+  function init(){
+    populateFilters();
+    render();
+    attachEvents();
+    totalCountEl.textContent = DATA.length;
+    // restore last search
+    const last = localStorage.getItem('lastSearch');
+    if(last){ lastSearchEl.textContent = last }
+  }
+
+  // =========== UI builders ===========
+  function createCard(item){
+    const el = document.createElement('article');
+    el.className = 'card';
+    const tagsHTML = (item.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+    el.innerHTML = `
+      <div class="meta">
+        <div class="icon">${item.icone || '🔹'}</div>
+        <div>
+          <h3>${item.nome}</h3>
+          <div style="color:var(--muted);font-size:.9rem">${item.categoria} • ${item.nivel}</div>
+        </div>
+      </div>
+      <p>${highlight(item.descricao, searchInput.value)}</p>
+      <div class="tags">${tagsHTML}</div>
+      <a class="link" href="${item.link}" target="_blank">Abrir recurso →</a>
+    `;
+    return el;
+  }
+
+  function render(){
+    // pagination
+    const start = (currentPage-1)*PAGE_SIZE;
+    const pageItems = filtered.slice(start, start+PAGE_SIZE);
+
+    cardsEl.innerHTML = '';
+    if(pageItems.length===0){
+      cardsEl.innerHTML = `<div class="empty">Nenhum resultado encontrado.</div>`;
+    } else {
+      pageItems.forEach(it=> cardsEl.appendChild(createCard(it)));
+    }
+
+    renderPagination();
+    resultCountEl.textContent = filtered.length;
+  }
+
+  function renderPagination(){
+    const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    paginationEl.innerHTML = '';
+    for(let i=1;i<=pages;i++){
+      const btn = document.createElement('button');
+      btn.className = 'page' + (i===currentPage? ' active':'');
+      btn.textContent = i;
+      btn.addEventListener('click', ()=>{ currentPage=i; render(); window.scrollTo({top:0,behavior:'smooth'}) });
+      paginationEl.appendChild(btn);
+    }
+  }
+
+  // =========== Filters & suggestions ===========
+  function populateFilters(){
+    // categories
+    const cats = Array.from(new Set(DATA.map(d=>d.categoria))).sort();
+    categoryChipsEl.innerHTML = '';
+    cats.forEach(c=>{
+      const btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.textContent = c;
+      btn.addEventListener('click', ()=>{
+        if(activeCategory===c){ activeCategory=null; btn.classList.remove('active'); }
+        else { activeCategory=c; Array.from(categoryChipsEl.children).forEach(x=>x.classList.remove('active')); btn.classList.add('active'); }
+        currentPage=1; applyAll();
+      });
+      categoryChipsEl.appendChild(btn);
+    });
+
+    // quick filters (top tags)
+    const topTags = [...new Map(DATA.flatMap(d=>d.tags).map(t=>[t,t]))].slice(0,6);
+    filtersEl.innerHTML='';
+    topTags.forEach(t=>{
+      const b = document.createElement('button'); b.className='chip'; b.textContent=t;
+      b.addEventListener('click', ()=>{ searchInput.value=t; applyAll(); });
+      filtersEl.appendChild(b);
+    });
+  }
+
+  // suggestions dropdown
+  let debounceTimer;
+  searchInput.addEventListener('input', ()=>{
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(()=>{
+      showSuggestions(searchInput.value.trim());
+      applyAll();
+    },220);
+  });
+
+  searchInput.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowDown'){ // focus first suggestion
+      const first = suggestionsEl.querySelector('button'); if(first) first.focus();
+    }
+    if(e.key==='Enter'){ e.preventDefault(); applyAll(); localStorage.setItem('lastSearch', searchInput.value.trim()); lastSearchEl.textContent = searchInput.value.trim() || '—' }
+  });
+
+  function showSuggestions(term){
+    suggestionsEl.innerHTML=''; if(!term){ suggestionsEl.classList.remove('active'); return; }
+    const pool = DATA.filter(d=> d.nome.toLowerCase().includes(term.toLowerCase()) || (d.tags||[]).some(t=>t.includes(term.toLowerCase())) );
+    const slice = pool.slice(0,8);
+    if(slice.length===0){ suggestionsEl.classList.remove('active'); return }
+    slice.forEach(s=>{
+      const btn = document.createElement('button');
+      btn.innerHTML = `<strong>${s.nome}</strong> <span style="opacity:.7;margin-left:8px">${s.categoria}</span>`;
+      btn.addEventListener('click', ()=>{ searchInput.value = s.nome; applyAll(); suggestionsEl.classList.remove('active'); });
+      suggestionsEl.appendChild(btn);
+    });
+    suggestionsEl.classList.add('active');
+  }
+
+  document.addEventListener('click', (e)=>{ if(!e.target.closest('.search')) suggestionsEl.classList.remove('active') });
+
+  // clear
+  clearBtn.addEventListener('click', ()=>{ searchInput.value=''; activeCategory=null; Array.from(categoryChipsEl.children).forEach(x=>x.classList.remove('active')); applyAll(); suggestionsEl.classList.remove('active'); localStorage.removeItem('lastSearch'); lastSearchEl.textContent='—' });
+
+  // =========== search logic ===========
+  function applyAll(){
+    const term = searchInput.value.trim().toLowerCase();
+    filtered = DATA.filter(item=>{
+      // category filter
+      if(activeCategory && item.categoria !== activeCategory) return false;
+      // term match
+      if(!term) return true;
+      const hay = (item.nome+' '+item.descricao+' '+(item.tags||[]).join(' ')).toLowerCase();
+      return hay.includes(term);
+    });
+    currentPage = 1; render();
+  }
+
+  // =========== highlight helper ===========
+  function highlight(text, term){
+    if(!term) return escapeHtml(text);
+    const t = escapeRegExp(term);
+    return escapeHtml(text).replace(new RegExp(t,'ig'), m=>`<mark style="background:var(--primary);color:#001;padding:2px 4px;border-radius:4px">${m}</mark>`);
+  }
+  function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  // init
+  init();
+  </script>
+</body>
+</html>
+
+
+
+

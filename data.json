@@ -1,0 +1,94 @@
+[
+  {
+    "nome": "JavaScript",
+    "descricao": "A linguagem da web moderna. Flexível, poderosa e essencial para qualquer Dev. Base do front-end e do back-end moderno.",
+    "categoria": "Linguagem",
+    "nivel": "Iniciante",
+    "tags": ["frontend", "backend", "web", "programação"],
+    "icone": "⚡",
+    "link": "https://www.youtube.com/watch?v=oJlY11LpNvY"
+  },
+  {
+    "nome": "Alura",
+    "descricao": "Plataforma completa para quem quer aprender do zero. Cursos organizados, trilhas guiadas e comunidade ativa.",
+    "categoria": "Plataforma",
+    "nivel": "Iniciante",
+    "tags": ["aprendizado", "cursos", "começar do zero"],
+    "icone": "🎓",
+    "link": "https://www.alura.com.br"
+  },
+  {
+    "nome": "Python",
+    "descricao": "A linguagem mais amigável para iniciantes. Popular em IA, automação e desenvolvimento web. Simples e extremamente poderosa.",
+    "categoria": "Linguagem",
+    "nivel": "Iniciante",
+    "tags": ["backend", "ia", "automação", "web"],
+    "icone": "🐍",
+    "link": "https://youtu.be/S9uPNppGsGo?si=o1VAMq5CrTjNmbIc"
+  },
+  {
+    "nome": "Java",
+    "descricao": "Linguagem robusta, estável e muito usada em empresas grandes. Ideal para quem busca vagas corporativas.",
+    "categoria": "Linguagem",
+    "nivel": "Intermediário",
+    "tags": ["backend", "corporativo", "banco de dados"],
+    "icone": "☕",
+    "link": "https://www.youtube.com/watch?v=Qgl81fPcLc8"
+  },
+  {
+    "nome": "React",
+    "descricao": "A biblioteca mais influente para criar interfaces modernas e dinâmicas. Dominar React abre portas no mercado.",
+    "categoria": "Framework Front-End",
+    "nivel": "Intermediário",
+    "tags": ["frontend", "ui", "componentes", "javascript"],
+    "icone": "⚛️",
+    "link": "https://www.youtube.com/watch?v=4UZrsTqkcW4"
+  },
+  {
+    "nome": "Node.js",
+    "descricao": "Back-end usando JavaScript. Rápido, eficiente e favorito entre empresas modernas para APIs e microserviços.",
+    "categoria": "Back-End",
+    "nivel": "Intermediário",
+    "tags": ["backend", "api", "javascript", "servidor"],
+    "icone": "🟩",
+    "link": "https://www.youtube.com/watch?v=DiXbJL3iWVs"
+  },
+  {
+    "nome": "HTML & CSS",
+    "descricao": "A base de toda a web. Essencial para front-end, UX, UI e qualquer tipo de site. Totalmente indispensável.",
+    "categoria": "Fundamento",
+    "nivel": "Iniciante",
+    "tags": ["frontend", "design", "web", "layout"],
+    "icone": "🌐",
+    "link": "https://www.youtube.com/watch?v=3oSIqIqzN3M"
+  },
+  {
+    "nome": "Git & GitHub",
+    "descricao": "Versionamento profissional. GitHub é seu portfólio vivo — essencial para qualquer Desenvolvedor.",
+    "categoria": "Ferramenta",
+    "nivel": "Iniciante",
+    "tags": ["versionamento", "projetos", "colaboração"],
+    "icone": "🐙",
+    "link": "https://www.youtube.com/watch?v=2alg7MQ6_sI"
+  },
+  {
+    "nome": "SQL",
+    "descricao": "Domine a lógica de bancos de dados, queries, tabelas e relacionamentos. Essencial em quase todos os sistemas.",
+    "categoria": "Banco de Dados",
+    "nivel": "Intermediário",
+    "tags": ["backend", "dados", "armazenamento"],
+    "icone": "💾",
+    "link": "https://www.youtube.com/watch?v=Ofktsne-utM"
+  },
+  {
+    "nome": "Linux",
+    "descricao": "O sistema mais utilizado em servidores e infraestrutura. Obrigatório para DevOps, AWS e backend.",
+    "categoria": "Sistema Operacional",
+    "nivel": "Avançado",
+    "tags": ["servidores", "devops", "backend", "infra"],
+    "icone": "🐧",
+    "link": "https://www.youtube.com/watch?v=uk1sn0QmcR4"
+  }
+]
+
+
